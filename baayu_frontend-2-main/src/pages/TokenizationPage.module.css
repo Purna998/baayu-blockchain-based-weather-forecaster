@@ -1,0 +1,534 @@
+.page {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 32px var(--page-pad) 0;
+}
+
+/* ── Shared card surface ────────────────────────────────── */
+.stateCard,
+.heroCard,
+.rewardCard,
+.infoCard {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg3);
+  box-shadow: var(--shadow-1);
+}
+
+.kicker {
+  margin-bottom: 10px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ── Buttons ────────────────────────────────────────────── */
+.refreshBtn,
+.disconnectBtn,
+.secondaryBtn,
+.claimBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border2);
+  background: var(--bg2);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--t1);
+  transition: background var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease), transform var(--dur-1) var(--ease);
+}
+
+.refreshBtn:hover,
+.disconnectBtn:hover,
+.secondaryBtn:hover {
+  background: var(--bg4);
+  border-color: var(--border3);
+}
+
+.disconnectBtn:hover {
+  color: var(--red);
+}
+
+.refreshBtn:active,
+.secondaryBtn:active,
+.claimBtn:active {
+  transform: translateY(1px);
+}
+
+.claimBtn {
+  width: 100%;
+  height: 46px;
+  border-color: transparent;
+  background: var(--accent-fill);
+  color: var(--accent-ink);
+  font-size: 14.5px;
+}
+
+.claimBtn:hover:not(:disabled) {
+  background: var(--accent-fill-hover);
+}
+
+.claimBtn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* ── Layout ─────────────────────────────────────────────── */
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 20px;
+}
+
+.heroCard {
+  --aqi: var(--accent2);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  background:
+    radial-gradient(90% 70% at 0% 0%, color-mix(in srgb, var(--aqi) 8%, transparent) 0%, transparent 60%),
+    var(--bg3);
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cardTitle {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cardSub {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--t3);
+}
+
+.liveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--green-dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.liveBadge svg {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.heroTop {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.heroLabel {
+  font-size: 12.5px;
+  color: var(--t3);
+}
+
+.aqiValue {
+  margin-top: 6px;
+  font-size: clamp(64px, 7vw, 92px);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--aqi), #000 var(--data-shade));
+}
+
+.aqiText {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--t2);
+}
+
+.aqiBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--aqi) 30%, transparent);
+  background: color-mix(in srgb, var(--aqi) 12%, transparent);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--aqi), #000 var(--data-shade));
+  white-space: nowrap;
+}
+
+.sensorGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sensorCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg2);
+}
+
+.sensorCard span {
+  display: block;
+  font-size: 12px;
+  color: var(--t3);
+}
+
+.sensorCard strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--t1);
+}
+
+.sensorIconBlue,
+.sensorIconPurple,
+.sensorIconOrange,
+.sensorIconCyan {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-xs);
+}
+
+.sensorIconBlue { color: var(--accent); background: var(--accent-dim); }
+.sensorIconPurple { color: var(--purple); background: rgba(183, 156, 242, 0.12); }
+.sensorIconOrange { color: var(--orange); background: rgba(242, 153, 74, 0.12); }
+.sensorIconCyan { color: var(--blue); background: rgba(124, 196, 242, 0.12); }
+
+/* ── Rewards ────────────────────────────────────────────── */
+.rewardCard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+}
+
+.rewardHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rewardIcon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.rewardAmount {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rewardAmount strong {
+  font-size: clamp(36px, 3.6vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.rewardAmount span {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--t3);
+}
+
+.rewardStats {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.rewardStat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+}
+
+.rewardStat dt {
+  color: var(--t3);
+}
+
+.rewardStat dd {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--t1);
+}
+
+.ready {
+  color: var(--accent) !important;
+}
+
+.pendingBox {
+  margin-top: auto;
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1px dashed var(--border2);
+  background: var(--bg2);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--t2);
+}
+
+/* ── Info strip ─────────────────────────────────────────── */
+.bottomGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.infoCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+}
+
+.infoCard span {
+  font-size: 12px;
+  color: var(--t3);
+}
+
+.infoCard strong {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--t1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Connect / loading / empty states ───────────────────── */
+.stateCard {
+  max-width: 520px;
+  margin: 48px auto 0;
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgba(184, 243, 107, 0.07) 0%, transparent 70%),
+    var(--bg3);
+}
+
+.stateIcon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent-line);
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.stateSpinner {
+  margin-bottom: 18px;
+  color: var(--accent);
+}
+
+.stateTitle {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: var(--track-tight);
+}
+
+.stateText {
+  max-width: 380px;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--t2);
+}
+
+.walletBtnWrap {
+  margin-top: 24px;
+}
+
+.walletBtnWrap :global(.wallet-adapter-button) {
+  height: 42px !important;
+  padding: 0 20px !important;
+  font-size: 14px !important;
+}
+
+.stateSteps {
+  list-style: none;
+  width: 100%;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.stateSteps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--t2);
+}
+
+.stateSteps span {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--border2);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--t1);
+}
+
+.emptyActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+/* ── Toast ──────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--bg4);
+  box-shadow: var(--shadow-pop);
+  font-size: 13.5px;
+  font-weight: 500;
+  animation: toastIn var(--dur-3) var(--ease);
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.toastSuccess {
+  color: var(--t1);
+  border-left: 3px solid var(--green);
+}
+
+.toastSuccess svg {
+  color: var(--green);
+}
+
+.toastError {
+  color: var(--t1);
+  border-left: 3px solid var(--red);
+}
+
+.toastError svg {
+  color: var(--red);
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bottomGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-top: 20px;
+  }
+
+  .heroCard,
+  .rewardCard {
+    padding: 18px;
+  }
+
+  .cardHead {
+    flex-direction: column;
+  }
+
+  .sensorGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stateCard {
+    margin-top: 16px;
+    padding: 28px 20px;
+  }
+
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: calc(var(--mobile-bar-h) + 12px);
+  }
+}
+
+@media (max-width: 420px) {
+  .bottomGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

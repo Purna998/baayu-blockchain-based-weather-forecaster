@@ -1,0 +1,219 @@
+.panel {
+  --node: var(--accent2);
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border2);
+  background: var(--glass-panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-2);
+  color: var(--t1);
+}
+
+/* Variants */
+.floating {
+  width: 280px;
+}
+
+.page {
+  width: 300px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.meta {
+  min-width: 0;
+}
+
+.title {
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.detailItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--t3);
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.online {
+  color: var(--green);
+  background: var(--green-dim);
+}
+
+.online .dot {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.offline {
+  color: var(--t2);
+  background: var(--bg4);
+}
+
+/* Content */
+.contentArea {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aqiHero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--node) 30%, transparent);
+  background: color-mix(in srgb, var(--node) 8%, var(--bg2));
+}
+
+.aqiMain {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.aqiLabel {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--t3);
+  margin-bottom: 4px;
+}
+
+.aqiValue {
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--node), #000 var(--data-shade));
+}
+
+.aqiMeta {
+  min-width: 0;
+}
+
+.aqiStatus {
+  font-size: 13px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--node), #000 var(--data-shade));
+  text-transform: capitalize;
+}
+
+.aqiHint {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--t3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+}
+
+.cardIcon {
+  display: grid;
+  place-items: center;
+  color: var(--t3);
+}
+
+.cardData {
+  min-width: 0;
+}
+
+.value {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--t1);
+  white-space: nowrap;
+}
+
+.unit {
+  margin-left: 3px;
+  font-size: 10px;
+  color: var(--t3);
+}
+
+.label {
+  font-size: 10.5px;
+  color: var(--t3);
+}
+
+.isOffline .aqiHero {
+  border-style: dashed;
+}
+
+@media (max-width: 640px) {
+  .floating,
+  .page {
+    width: 100%;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .cardIcon {
+    display: none;
+  }
+}

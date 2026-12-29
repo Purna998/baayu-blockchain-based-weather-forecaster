@@ -1,0 +1,16 @@
+.page {
+  height: calc(100vh - var(--topbar-h));
+  height: calc(100dvh - var(--topbar-h));
+  min-height: 420px;
+}
+
+.workspace {
+  height: 100%;
+}
+
+@media (max-width: 1023px) {
+  .page {
+    height: calc(100vh - var(--topbar-h) - var(--mobile-bar-h));
+    height: calc(100dvh - var(--topbar-h) - var(--mobile-bar-h) - env(safe-area-inset-bottom, 0px));
+  }
+}

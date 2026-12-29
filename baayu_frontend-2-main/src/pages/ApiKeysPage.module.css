@@ -1,0 +1,572 @@
+.page {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 32px var(--page-pad) 0;
+}
+
+/* ── Stats ──────────────────────────────────────────────── */
+.headerStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg3);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.statCell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border-right: 1px solid var(--border);
+}
+
+.statCell:last-child {
+  border-right: none;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: var(--t3);
+}
+
+.statValue {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--t1);
+}
+
+.statGood {
+  color: var(--green);
+}
+
+/* ── Alerts ─────────────────────────────────────────────── */
+.error,
+.flash {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  animation: fadeUp var(--dur-3) var(--ease);
+}
+
+.error {
+  border: 1px solid var(--red-line);
+  background: var(--red-dim);
+  color: var(--red-text);
+}
+
+.flash {
+  border: 1px solid var(--green-line);
+  background: var(--green-dim);
+  color: var(--green);
+}
+
+/* ── New key banner ─────────────────────────────────────── */
+.keyBanner {
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--accent-line);
+  background: var(--accent-dim);
+}
+
+.keyBannerHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.keyBannerTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.keyBannerNote {
+  font-size: 12.5px;
+  color: var(--t2);
+}
+
+.keyBannerBody {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.generatedKeyCode {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--t1);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* ── Grid & panels ──────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg3);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panelTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.panelCount {
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg4);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--t2);
+}
+
+.panelBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+/* ── Form ───────────────────────────────────────────────── */
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fieldLabel {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--t2);
+}
+
+.fieldHint {
+  font-size: 11.5px;
+  color: var(--t3);
+}
+
+.input {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border2);
+  background: var(--bg2);
+  font-size: 14px;
+  color: var(--t1);
+  outline: none;
+  transition: border-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease);
+}
+
+.input::placeholder {
+  color: var(--t3);
+}
+
+.input:hover {
+  border-color: var(--border3);
+}
+
+.input:focus {
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Buttons ────────────────────────────────────────────── */
+.btnPrimary {
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-fill);
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background var(--dur-2) var(--ease), opacity var(--dur-2) var(--ease);
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: var(--accent-fill-hover);
+}
+
+.btnPrimary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border2);
+  background: var(--bg2);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--t1);
+  white-space: nowrap;
+  transition: background var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease);
+}
+
+.btnGhost:hover {
+  background: var(--bg4);
+  border-color: var(--border3);
+}
+
+.iconBtn {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-xs);
+  color: var(--t3);
+  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+
+.iconBtn:hover {
+  background: var(--bg4);
+  color: var(--t1);
+}
+
+.btnGhostActive {
+  color: var(--accent);
+}
+
+.btnDanger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--t3);
+  transition: background var(--dur-2) var(--ease), color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease);
+}
+
+.btnDanger:hover:not(:disabled) {
+  color: var(--red);
+  background: var(--red-dim);
+  border-color: var(--red-line);
+}
+
+.btnDanger:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ── Account ────────────────────────────────────────────── */
+.accountBar {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 20px;
+}
+
+.accountItem {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.accountItem:last-child {
+  border-bottom: none;
+}
+
+.accountItem span {
+  color: var(--t3);
+}
+
+.accountItem strong {
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+/* ── Table ──────────────────────────────────────────────── */
+.tableWrap {
+  overflow-x: auto;
+}
+
+.tableHead,
+.tableRow {
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) minmax(190px, 1.7fr) 88px 100px 96px 84px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  min-width: 700px;
+}
+
+.tableHead {
+  height: 38px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+}
+
+.thCell {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--t3);
+}
+
+.tableRow {
+  min-height: 56px;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--dur-1) var(--ease);
+}
+
+.tableRow:last-child {
+  border-bottom: none;
+}
+
+.tableRow:hover {
+  background: var(--bg4);
+}
+
+.tdName {
+  font-size: 13.5px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tdKey {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tdMono {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--t2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tdUsage {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--t1);
+}
+
+.tdMuted {
+  color: var(--t3);
+}
+
+.tdDate {
+  font-size: 12.5px;
+  color: var(--t2);
+}
+
+.tdAction {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.statusActive {
+  background: var(--green-dim);
+  color: var(--green);
+}
+
+.statusInactive {
+  background: var(--bg4);
+  color: var(--t3);
+}
+
+/* ── Loading & empty ────────────────────────────────────── */
+.loadingCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+}
+
+.skeletonRow {
+  display: block;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--bg4) 0%, var(--bg5) 50%, var(--bg4) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 56px 24px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--t3);
+}
+
+.emptyIcon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border2);
+  background: var(--bg2);
+  color: var(--t2);
+}
+
+.emptyTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--t1);
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .headerStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statCell:nth-child(2) {
+    border-right: none;
+  }
+
+  .statCell:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Table rows become stacked cards on phones */
+  .tableHead {
+    display: none;
+  }
+
+  .tableRow {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    gap: 8px;
+    padding: 16px 20px;
+  }
+
+  .tableRow > [data-label] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .tableRow > [data-label]::before {
+    content: attr(data-label);
+    font-size: 11.5px;
+    color: var(--t3);
+    flex-shrink: 0;
+  }
+
+  .tdKey .tdMono {
+    text-align: right;
+  }
+
+  .tdAction {
+    justify-content: flex-start;
+    padding-top: 4px;
+  }
+
+  .keyBannerBody {
+    flex-wrap: wrap;
+  }
+
+  .generatedKeyCode {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-top: 20px;
+  }
+}
